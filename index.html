@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+‏<html lang="ar" dir="rtl">
+‏<head>
+‏    <meta charset="UTF-8">
+‏    <title>F5M Auth | Login</title>
+‏    <style>
+‏        body { background: #0b0f19; color: #fff; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+‏        .box { background: #161d2f; padding: 30px; border-radius: 12px; box-shadow: 0 0 20px #00d2ff44; text-align: center; width: 350px; border: 1px solid #1e293b; }
+‏        input { width: 90%; padding: 12px; margin: 15px 0; border-radius: 5px; border: 1px solid #334155; background: #0b0f19; color: #00d2ff; text-align: center; font-weight: bold; }
+‏        button { width: 100%; padding: 12px; background: #00d2ff; border: none; color: #000; font-weight: bold; cursor: pointer; border-radius: 5px; }
+‏        #status { margin-top: 15px; font-size: 14px; }
+‏    </style>
+‏</head>
+‏<body>
+‏<div class="box">
+‏    <h2>F5M.AUTH</h2>
+‏    <p>أدخل كود التفعيل</p>
+‏    <input type="text" id="user-code" placeholder="F5M-XXXX-XXXX">
+‏    <button onclick="validate()">دخول النظام</button>
+‏    <div id="status"></div>
+‏    <a href="https://instagram.com/f5m.auth" style="color: #64748b; font-size: 12px; text-decoration: none; display: block; margin-top: 20px;">@f5m.auth</a>
+‏</div>
+‏<script>
+‏    async function validate() {
+‏        const input = document.getElementById('user-code').value.trim();
+‏        const status = document.getElementById('status');
+‏        try {
+‏            const response = await fetch('codes.html');
+‏            const text = await response.text();
+‏            const validCodes = text.split(',').map(c => c.trim());
+‏            if (validCodes.includes(input)) {
+‏                localStorage.setItem('f5m_access', 'granted');
+‏                localStorage.setItem('activeCode', input);
+‏                window.location.href = "panel_code.html";
+‏            } else {
+‏                status.style.color = "#f87171";
+‏                status.innerText = "الكود غير صحيح!";
+‏            }
+‏        } catch (e) { status.innerText = "خطأ في قاعدة البيانات"; }
+‏    }
+‏</script>
+‏</body>
+‏</html>
